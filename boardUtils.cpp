@@ -257,6 +257,8 @@ bool inCheck(piece board[8][8], int turn) {
     u = kingPosX + 1;
     if(t > -1 && t < 8 && u > -1 && u < 8 && (board[t][u].type == pieceTypes.king && board[t][u].color != turn))
         return true;
+    
+    //pawns
     if(turn == 0) {
     t = kingPosY + 1;
     u = kingPosX + 1;
