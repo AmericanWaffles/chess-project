@@ -112,7 +112,7 @@ int scorePosition(piece board[8][8]) {
                         break;
                     case pieceTypes.king:
                         score -= 9000000;
-                        score += 90*i;
+                        score += 30*i;
                         break;
                 }
             } else if (board[i][j].color == 1) {
@@ -136,7 +136,7 @@ int scorePosition(piece board[8][8]) {
                         break;
                     case pieceTypes.king:
                         score += 9000000;
-                        score -= 90*(7-i);
+                        score -= 30*(7-i);
                         break;
                 }
             }
