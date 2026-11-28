@@ -152,7 +152,7 @@ bool inCheck(piece board[8][8], int turn) {
                 kingPosX = j;
                 kingPosY = i;
             }
-    if(kingPosX == -1 && kingPosY == -1)
+    if(kingPosX == -1 || kingPosY == -1)
         return true;
     int i;
     for(i = kingPosY - 1; i > -1 && board[i][kingPosX].type == pieceTypes.empty; i--)
@@ -257,5 +257,24 @@ bool inCheck(piece board[8][8], int turn) {
     u = kingPosX + 1;
     if(t > -1 && t < 8 && u > -1 && u < 8 && (board[t][u].type == pieceTypes.king && board[t][u].color != turn))
         return true;
+    if(turn == 0) {
+    t = kingPosY + 1;
+    u = kingPosX + 1;
+    if(t > -1 && t < 8 && u > -1 && u < 8 && (board[t][u].type == pieceTypes.pawn && board[t][u].color != turn))
+        return true;
+    t = kingPosY + 1;
+    u = kingPosX - 1;
+    if(t > -1 && t < 8 && u > -1 && u < 8 && (board[t][u].type == pieceTypes.pawn && board[t][u].color != turn))
+        return true;
+    } else {
+        t = kingPosY - 1;
+        u = kingPosX + 1;
+        if(t > -1 && t < 8 && u > -1 && u < 8 && (board[t][u].type == pieceTypes.pawn && board[t][u].color != turn))
+            return true;
+        t = kingPosY - 1;
+        u = kingPosX - 1;
+        if(t > -1 && t < 8 && u > -1 && u < 8 && (board[t][u].type == pieceTypes.pawn && board[t][u].color != turn))
+            return true;
+    }
     return false;
 }
