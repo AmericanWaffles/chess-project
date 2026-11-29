@@ -2,7 +2,9 @@
 
 int validMoves(piece board[8][8], int turn, vector<pieceMove> &soFar) { //calculates valid moves for a player
     vector<pieceMove> moves;
+    moves.reserve(225);
     vector<pieceMove> captures;
+    captures.reserve(31);
     for(int i = 0; i < 8; i++) {
         for(int j = 0; j < 8; j++) { //each square, left to right top to bottom
             if(board[i][j] .type != pieceTypes.empty && board[i][j] .color == turn) { //this piece is the current player's

@@ -88,57 +88,22 @@ void copyBoard(piece board[8][8], piece newBoard[8][8]) {
 }
 
 int scorePosition(piece board[8][8]) {
+    static constexpr int pieceScores[3][8] = {{0, -10, -30, -30, -50, -90, -9000000, 0}, {0, 10, 30, 30, 50, 90, 9000000, 0}, {0, 0, 0, 0, 0, 0, 0, 0}};
     int score = 0;
     for(int i = 0; i < 8; i++)
         for(int j = 0; j < 8; j++) {
-            if (board[i][j].color == 0) {
-                // score += sqrt(pow((i-whiteKingPos.originY), 2) + pow((j-whiteKingPos.originX), 2));
+            score += pieceScores[board[i][j].color][board[i][j].type];
+            if(board[i][j].type == pieceTypes.king) {
+                if(board[i][j].color == 0) {
+                    score += 30 * i;
+                } else {
+                    score -= 30 * (7 - i);
+                }
+            }
+            if(board[i][j].color == 0) {
                 score -= i;
-                switch(board[i][j].type) {
-                    case pieceTypes.pawn:
-                        score -= 10;
-                        break;
-                    case pieceTypes.knight:
-                        score -= 30;
-                        break;
-                    case pieceTypes.bishop:
-                        score -= 30;
-                        break;
-                    case pieceTypes.rook:
-                        score -= 50;
-                        break;
-                    case pieceTypes.queen:
-                        score -= 90;
-                        break;
-                    case pieceTypes.king:
-                        score -= 9000000;
-                        score += 30*i;
-                        break;
-                }
-            } else if (board[i][j].color == 1) {
-                // score -= sqrt(pow((i-blackKingPos.originY), 2) + pow((j-blackKingPos.originX), 2));
-                score += (7-i);
-                switch(board[i][j].type) {
-                    case pieceTypes.pawn:
-                        score += 10;
-                        break;
-                    case pieceTypes.knight:
-                        score += 30;
-                        break;
-                    case pieceTypes.bishop:
-                        score += 30;
-                        break;
-                    case pieceTypes.rook:
-                        score += 50;
-                        break;
-                    case pieceTypes.queen:
-                        score += 90;
-                        break;
-                    case pieceTypes.king:
-                        score += 9000000;
-                        score -= 30*(7-i);
-                        break;
-                }
+            } else if(board[i][j].color == 1) {
+                score += (7 - i);
             }
         }
     return score;
@@ -146,12 +111,25 @@ int scorePosition(piece board[8][8]) {
 bool inCheck(piece board[8][8], int turn) {
     int kingPosX = -1;
     int kingPosY = -1;
-    for(int i = 0; i < 8; i++)
-        for(int j = 0; j < 8; j++)
-            if(board[i][j].type == pieceTypes.king && board[i][j].color == turn) {
-                kingPosX = j;
-                kingPosY = i;
-            }
+    if(turn == 0) {
+        for(int i = 0; i < 8; i++)
+            for(int j = 0; j < 8; j++)
+                if(board[i][j].type == pieceTypes.king && board[i][j].color == turn) {
+                    kingPosX = j;
+                    kingPosY = i;
+                    goto kingfound;
+                }
+    } else {
+        for(int i = 7; i > -1; i--)
+            for(int j = 0; j < 8; j++)
+                if(board[i][j].type == pieceTypes.king && board[i][j].color == turn) {
+                    kingPosX = j;
+                    kingPosY = i;
+                    goto kingfound;
+                }
+
+    }
+    kingfound:
     if(kingPosX == -1 || kingPosY == -1)
         return true;
     int i;

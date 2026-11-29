@@ -44,6 +44,7 @@ moveAndScore minimax(piece board[8][8], pieceMove last, int depth, int isMaximiz
         best.m = pieceMove{0,0,0,0};
 
         vector<pieceMove> moves;
+        moves.reserve(256);
         validMoves(board, 1, moves);
         for(pieceMove m : moves) {
             piece newBoard[8][8];
@@ -72,6 +73,7 @@ moveAndScore minimax(piece board[8][8], pieceMove last, int depth, int isMaximiz
         best.m = pieceMove{0,0,0,0};
 
         vector<pieceMove> moves;
+        moves.reserve(256);
         validMoves(board, 0, moves);
         for(pieceMove m : moves) {
             piece newBoard[8][8];
