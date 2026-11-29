@@ -75,12 +75,12 @@ void printBoard(piece board[8][8]) {
     string pieceNames[8] = {" ", "\u2659", "\u2658", "\u2657", "\u2656", "\u2655", "\u2654", " "};
     for(int i = 0; i < 8; i++) {
             for(int j = 0; j < 8; j++) {
-                cout << ((i+j)%2 == 0 ? "\x1b[107m" : "\x1b[100m" ); //background color for the squares.
-                cout << (board[i][j].color == 0 ? "\x1b[91m" : "\x1b[94m");
-                cout << pieceNames[board[i][j].type];
-                cout << " "; //height > char width, so print two spaces.
+                cerr << ((i+j)%2 == 0 ? "\x1b[107m" : "\x1b[100m" ); //background color for the squares.
+                cerr << (board[i][j].color == 0 ? "\x1b[91m" : "\x1b[94m");
+                cerr << pieceNames[board[i][j].type];
+                cerr << " "; //height > char width, so print two spaces.
             }
-            cout << "\x1b[0m" << endl;
+            cerr << "\x1b[0m" << endl;
         }
 }
 void copyBoard(piece board[8][8], piece newBoard[8][8]) {

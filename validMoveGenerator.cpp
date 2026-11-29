@@ -44,7 +44,7 @@ int validMoves(piece board[8][8], int turn, vector<pieceMove> &soFar) { //calcul
                             thisMove.destY = i - 1;
                             moves.push_back(thisMove);
                         }
-                        if(j > 0 && board[i-1][j-1] .type != pieceTypes.empty) { //pawn can take to the left
+                        if(j > 0 && board[i-1][j-1].type != pieceTypes.empty && board[i-1][j-1].color != turn) { //pawn can take to the left
                             pieceMove thisMove;
                             thisMove.originX = j;
                             thisMove.originY = i;
@@ -52,7 +52,7 @@ int validMoves(piece board[8][8], int turn, vector<pieceMove> &soFar) { //calcul
                             thisMove.destY = i - 1;
                             captures.push_back(thisMove);
                         }
-                        if(j < 7 && board[i-1][j + 1] .type != pieceTypes.empty) { //pawn can take to the right
+                        if(j < 7 && board[i-1][j + 1] .type != pieceTypes.empty && board[i-1][j + 1].color != turn) { //pawn can take to the right
                             pieceMove thisMove;
                             thisMove.originX = j;
                             thisMove.originY = i;

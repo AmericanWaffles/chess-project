@@ -20,3 +20,6 @@ struct moveAndScore {
 };
 moveAndScore minimax(piece board[8][8], pieceMove last, int depth, int isMaximizing, moveAndScore alpha, moveAndScore beta);
 bool inCheck(piece board[8][8], int turn);
+pieceMove bestMove(piece board[8][8], int depth, int turn);
+pieceMove parseFEN(piece board[8][8], string fen);
+void printFEN(piece board[8][8], pieceMove m);
