@@ -87,25 +87,26 @@ void copyBoard(piece board[8][8], piece newBoard[8][8]) {
     memcpy(newBoard, board, sizeof(piece) * 64);
 }
 
+struct scoreMap {int score[3][8][8];};
+static constexpr int pieceScores[3][8] = {{0, -10, -30, -30, -50, -90, -9000000, 0}, {0, 10, 30, 30, 50, 90, 9000000, 0}, {0, 0, 0, 0, 0, 0, 0, 0}};
+constexpr scoreMap createScoreMap() {
+    scoreMap map{};
+    for(uint8_t color = 0; color < 3; color++)
+        for(uint8_t row = 0; row < 8; row++)
+            for(uint8_t type = 0; type < 8; type++) {
+                map.score[color][row][type] = pieceScores[color][type] + (color == 0 ? -row : color == 1 ? (7 - row) : 0);
+                if(type == pieceTypes.king)
+                    map.score[color][row][type] += (color == 2 ? 0 : color == 0 ? 30 * row : -30 * (7 - row));
+            }
+    return map;
+}
+static constexpr scoreMap sm = createScoreMap();
+
 int scorePosition(piece board[8][8]) {
-    static constexpr int pieceScores[3][8] = {{0, -10, -30, -30, -50, -90, -9000000, 0}, {0, 10, 30, 30, 50, 90, 9000000, 0}, {0, 0, 0, 0, 0, 0, 0, 0}};
     int score = 0;
     for(int i = 0; i < 8; i++)
-        for(int j = 0; j < 8; j++) {
-            score += pieceScores[board[i][j].color][board[i][j].type];
-            if(board[i][j].type == pieceTypes.king) {
-                if(board[i][j].color == 0) {
-                    score += 30 * i;
-                } else {
-                    score -= 30 * (7 - i);
-                }
-            }
-            if(board[i][j].color == 0) {
-                score -= i;
-            } else if(board[i][j].color == 1) {
-                score += (7 - i);
-            }
-        }
+        for(int j = 0; j < 8; j++)
+            score += sm.score[board[i][j].color][i][board[i][j].type];
     return score;
 }
 bool inCheck(piece board[8][8], int turn) {
