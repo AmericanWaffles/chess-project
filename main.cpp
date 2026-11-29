@@ -38,6 +38,7 @@ int main() {
             defaultBoard(board);
             moveCount = 0;
         }
+        cerr << ".";
         // cerr << "[" << ucicommand << "]" << endl;
         regex positionregex(R"(position startpos moves (.+))");
         smatch positionregexmatch;
