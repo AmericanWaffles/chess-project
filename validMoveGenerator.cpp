@@ -63,7 +63,7 @@ int validMoves(piece board[8][8], int turn, vector<pieceMove> &soFar) { //calcul
                     }
                 } //end of the pawn moves. TODO: en passant and pawns that can move two squares
                 else if(board[i][j] .type == pieceTypes.rook) { //rook moves
-                    for (int k = 1; i + k < 8 && (board[i+k][j] .type==pieceTypes.empty || board[i+k][j] .color != turn); k++) {//rook moves down
+                    for (int k = 1; i + k < 8 && (board[i+k][j] .color != turn); k++) {//rook moves down
                         pieceMove thisMove;
                         thisMove.originX = j;
                         thisMove.originY = i;
@@ -76,7 +76,7 @@ int validMoves(piece board[8][8], int turn, vector<pieceMove> &soFar) { //calcul
                             moves.push_back(thisMove);
                         }
                     }
-                    for (int k = 1; i - k >= 0 && (board[i-k][j] .type==pieceTypes.empty || board[i-k][j] .color != turn); k++) {//rook moves up
+                    for (int k = 1; i - k >= 0 && (board[i-k][j] .color != turn); k++) {//rook moves up
                         pieceMove thisMove;
                         thisMove.originX = j;
                         thisMove.originY = i;
@@ -90,7 +90,7 @@ int validMoves(piece board[8][8], int turn, vector<pieceMove> &soFar) { //calcul
                             moves.push_back(thisMove);
                         }
                     }
-                    for (int k = 1; j + k < 8 && (board[i][j+k] .type==pieceTypes.empty || board[i][j+k] .color != turn); k++) {//rook moves right
+                    for (int k = 1; j + k < 8 && (board[i][j+k] .color != turn); k++) {//rook moves right
                         pieceMove thisMove;
                         thisMove.originX = j;
                         thisMove.originY = i;
@@ -102,7 +102,7 @@ int validMoves(piece board[8][8], int turn, vector<pieceMove> &soFar) { //calcul
                             break; //can't continue after capturing
                         } else moves.push_back(thisMove);
                     }
-                    for (int k = 1; j - k >= 0 && (board[i][j-k] .type==pieceTypes.empty || board[i][j-k] .color != turn); k++) {//rook moves left
+                    for (int k = 1; j - k >= 0 && (board[i][j-k] .color != turn); k++) {//rook moves left
                         pieceMove thisMove;
                         thisMove.originX = j;
                         thisMove.originY = i;
@@ -198,7 +198,7 @@ int validMoves(piece board[8][8], int turn, vector<pieceMove> &soFar) { //calcul
                     }
                 } //done with knight moves
                 else if(board[i][j] .type == pieceTypes.bishop) { //bishop moves
-                    for (int k = 1; i + k < 8 && j + k < 8 && (board[i+k][j+k] .type==pieceTypes.empty || board[i+k][j+k] .color != turn); k++) {//bishop moves diagonally down and right
+                    for (int k = 1; i + k < 8 && j + k < 8 && (board[i+k][j+k] .color != turn); k++) {//bishop moves diagonally down and right
                         pieceMove thisMove;
                         thisMove.originX = j;
                         thisMove.originY = i;
@@ -210,7 +210,7 @@ int validMoves(piece board[8][8], int turn, vector<pieceMove> &soFar) { //calcul
                             break; //can't continue after capturing
                         }  else moves.push_back(thisMove);
                     }
-                    for (int k = 1; i - k >= 0 && j - k >= 0 && (board[i-k][j-k] .type==pieceTypes.empty || board[i-k][j-k] .color != turn); k++) {//bishop moves up and left
+                    for (int k = 1; i - k >= 0 && j - k >= 0 && (board[i-k][j-k] .color != turn); k++) {//bishop moves up and left
                         pieceMove thisMove;
                         thisMove.originX = j;
                         thisMove.originY = i;
@@ -222,7 +222,7 @@ int validMoves(piece board[8][8], int turn, vector<pieceMove> &soFar) { //calcul
                             break; //can't continue after capturing
                         }  else moves.push_back(thisMove);
                     }
-                    for (int k = 1; j + k < 8 && i - k >= 0 && (board[i-k][j+k] .type==pieceTypes.empty || board[i-k][j+k] .color != turn); k++) { //bishop makes another move
+                    for (int k = 1; j + k < 8 && i - k >= 0 && (board[i-k][j+k] .color != turn); k++) { //bishop makes another move
                         pieceMove thisMove;
                         thisMove.originX = j;
                         thisMove.originY = i;
@@ -234,7 +234,7 @@ int validMoves(piece board[8][8], int turn, vector<pieceMove> &soFar) { //calcul
                             break; //can't continue after capturing
                         }  else moves.push_back(thisMove);
                     }
-                    for (int k = 1; j - k >= 0 && i + k < 8 && (board[i+k][j-k] .type==pieceTypes.empty || board[i+k][j-k] .color != turn); k++) { //bishop makes another move
+                    for (int k = 1; j - k >= 0 && i + k < 8 && (board[i+k][j-k] .color != turn); k++) { //bishop makes another move
                         pieceMove thisMove;
                         thisMove.originX = j;
                         thisMove.originY = i;
@@ -330,7 +330,7 @@ int validMoves(piece board[8][8], int turn, vector<pieceMove> &soFar) { //calcul
                     }
                 } //done with king moves
                 else if(board[i][j] .type == pieceTypes.queen) { //queen moves
-                    for (int k = 1; i + k < 8 && (board[i+k][j] .type==pieceTypes.empty || board[i+k][j] .color != turn); k++) {//rook moves down
+                    for (int k = 1; i + k < 8 && (board[i+k][j] .color != turn); k++) {//rook moves down
                         pieceMove thisMove;
                         thisMove.originX = j;
                         thisMove.originY = i;
@@ -342,7 +342,7 @@ int validMoves(piece board[8][8], int turn, vector<pieceMove> &soFar) { //calcul
                             break; //can't continue after capturing
                         }  else moves.push_back(thisMove);
                     }
-                    for (int k = 1; i - k >= 0 && (board[i-k][j] .type==pieceTypes.empty || board[i-k][j] .color != turn); k++) {//rook moves up
+                    for (int k = 1; i - k >= 0 && (board[i-k][j] .color != turn); k++) {//rook moves up
                         pieceMove thisMove;
                         thisMove.originX = j;
                         thisMove.originY = i;
@@ -354,7 +354,7 @@ int validMoves(piece board[8][8], int turn, vector<pieceMove> &soFar) { //calcul
                             break; //can't continue after capturing
                         }  else moves.push_back(thisMove);
                     }
-                    for (int k = 1; j + k < 8 && (board[i][j+k] .type==pieceTypes.empty || board[i][j+k] .color != turn); k++) {//rook moves right
+                    for (int k = 1; j + k < 8 && (board[i][j+k] .color != turn); k++) {//rook moves right
                         pieceMove thisMove;
                         thisMove.originX = j;
                         thisMove.originY = i;
@@ -366,7 +366,7 @@ int validMoves(piece board[8][8], int turn, vector<pieceMove> &soFar) { //calcul
                             break; //can't continue after capturing
                         }  else moves.push_back(thisMove);
                     }
-                    for (int k = 1; j - k >= 0 && (board[i][j-k] .type==pieceTypes.empty || board[i][j-k] .color != turn); k++) {//rook moves left
+                    for (int k = 1; j - k >= 0 && (board[i][j-k] .color != turn); k++) {//rook moves left
                         pieceMove thisMove;
                         thisMove.originX = j;
                         thisMove.originY = i;
@@ -378,7 +378,7 @@ int validMoves(piece board[8][8], int turn, vector<pieceMove> &soFar) { //calcul
                             break; //can't continue after capturing
                         }  else moves.push_back(thisMove);
                     }
-                    for (int k = 1; i + k < 8 && j + k < 8 && (board[i+k][j+k] .type==pieceTypes.empty || board[i+k][j+k] .color != turn); k++) {//bishop moves diagonally down and right
+                    for (int k = 1; i + k < 8 && j + k < 8 && (board[i+k][j+k] .color != turn); k++) {//bishop moves diagonally down and right
                         pieceMove thisMove;
                         thisMove.originX = j;
                         thisMove.originY = i;
@@ -390,7 +390,7 @@ int validMoves(piece board[8][8], int turn, vector<pieceMove> &soFar) { //calcul
                             break; //can't continue after capturing
                         }  else moves.push_back(thisMove);
                     }
-                    for (int k = 1; i - k >= 0 && j - k >= 0 && (board[i-k][j-k] .type==pieceTypes.empty || board[i-k][j-k] .color != turn); k++) {//bishop moves up and left
+                    for (int k = 1; i - k >= 0 && j - k >= 0 && (board[i-k][j-k] .color != turn); k++) {//bishop moves up and left
                         pieceMove thisMove;
                         thisMove.originX = j;
                         thisMove.originY = i;
@@ -402,7 +402,7 @@ int validMoves(piece board[8][8], int turn, vector<pieceMove> &soFar) { //calcul
                             break; //can't continue after capturing
                         }  else moves.push_back(thisMove);
                     }
-                    for (int k = 1; j + k < 8 && i - k >= 0 && (board[i-k][j+k] .type==pieceTypes.empty || board[i-k][j+k] .color != turn); k++) { //bishop makes another move
+                    for (int k = 1; j + k < 8 && i - k >= 0 && (board[i-k][j+k] .color != turn); k++) { //bishop makes another move
                         pieceMove thisMove;
                         thisMove.originX = j;
                         thisMove.originY = i;
@@ -414,7 +414,7 @@ int validMoves(piece board[8][8], int turn, vector<pieceMove> &soFar) { //calcul
                             break; //can't continue after capturing
                         }  else moves.push_back(thisMove);
                     }
-                    for (int k = 1; j - k >= 0 && i + k < 8 && (board[i+k][j-k] .type==pieceTypes.empty || board[i+k][j-k] .color != turn); k++) { //bishop makes another move
+                    for (int k = 1; j - k >= 0 && i + k < 8 && (board[i+k][j-k] .color != turn); k++) { //bishop makes another move
                         pieceMove thisMove;
                         thisMove.originX = j;
                         thisMove.originY = i;
