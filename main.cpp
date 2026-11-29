@@ -85,8 +85,8 @@ pieceMove parseFEN(piece board[8][8], string fen) {
         m.destX = fen[2] - 97;
         m.destY = 7 - (fen[3] - 49);
         mutateBoard(board, m);
-        printBoard(board);
-        cerr << endl;
+        // printBoard(board);
+        // cerr << endl;
         return m;
     }
     if(fen.length() == 5) {
@@ -96,8 +96,8 @@ pieceMove parseFEN(piece board[8][8], string fen) {
         m.destY = 7 - (fen[3] - 49);
         mutateBoard(board, m);
         board[m.destY][m.destX].type = (fen[4]=='r'?pieceTypes.rook:fen[4]=='b'?pieceTypes.bishop:fen[4]=='q'?pieceTypes.queen:pieceTypes.knight);
-        printBoard(board);
-        cerr << endl;
+        // printBoard(board);
+        // cerr << endl;
         return m;
     }
     return pieceMove{0,0,0,0};
